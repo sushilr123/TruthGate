@@ -1,0 +1,28 @@
+services:
+  app:
+    image: python:3.11-slim
+    working_dir: /workspace
+    volumes:
+      - ./:/workspace
+    ports:
+      - "8000:8000"
+    command: sh -c "pip install --no-cache-dir -r requirements.txt && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    environment:
+      - DOCS_BASE_URL=https://fastapi.tiangolo.com/
+      - CHROMA_PATH=data/chroma_db
+      - RAW_DATA_DIR=data/raw
+      - CHUNKS_DIR=data/chunks
+      - OLLAMA_HOST=http://ollama:11434
+      - OLLAMA_MODEL=mistral
+    depends_on:
+      - ollama
+
+  ollama:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama:/root/.ollama
+
+volumes:
+  ollama:
