@@ -1,0 +1,15 @@
+fastapi
+uvicorn[standard]
+chromadb
+sentence-transformers
+beautifulsoup4
+requests
+markdownify
+tiktoken
+pandas
+numpy
+python-dotenv
+ollama
+langchain
+langchain-community
+pydantic
